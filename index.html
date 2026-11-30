@@ -130,7 +130,7 @@
     }
   </style>
 </head>
-<body class="grid-bg selection:bg-electric selection:text-white">
+<body class="grid-bg selection:bg-electric selection:text-white pb-16 sm:pb-0">
   <!-- Glow ambiente suave -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
     <div class="absolute -top-32 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-electric/15 blur-[130px]"></div>
@@ -138,14 +138,14 @@
     <div class="absolute bottom-0 right-0 h-[380px] w-[460px] rounded-full bg-electric/15 blur-[140px]"></div>
   </div>
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-void/85 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-3 sm:px-6 lg:px-8">
-      <a href="#inicio" onclick="closeStandaloneDemo()" class="flex items-center gap-2.5 min-w-0 group">
-        <span id="brandLogoHeaderBox" class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-electric to-neon font-display text-lg font-bold text-void shadow-lg shadow-electric/30">
+  <!-- HEADER LIMPO (SEM COBRIR LOGO OU NOME NO CELULAR) -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-void/90 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#inicio" onclick="closeStandaloneDemo()" class="flex items-center gap-3 min-w-0 flex-1 group">
+        <span id="brandLogoHeaderBox" class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-electric to-neon font-display text-lg font-bold text-void shadow-lg shadow-electric/30">
           N
         </span>
-        <span id="brandNameHeader" class="font-display text-sm sm:text-lg font-bold tracking-wider text-white truncate group-hover:text-neon transition-colors">
+        <span id="brandNameHeader" class="font-display text-base sm:text-lg font-bold tracking-wider text-white truncate group-hover:text-neon transition-colors">
           NEXUS WEB STUDIO
         </span>
       </a>
@@ -158,27 +158,61 @@
         <a href="#contato" onclick="closeStandaloneDemo()" class="hover:text-neon transition-colors">Orçamento</a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button
-          type="button"
-          onclick="openAdminAuth()"
-          title="Abrir Painel Administrativo"
-          class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 sm:px-3 py-2 text-xs font-semibold text-slate-200 hover:border-neon/50 hover:text-neon transition-all cursor-pointer"
-        >
-          <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-          <span>Admin</span>
-        </button>
-
+      <!-- Menu discreto de 3 pontinhos no canto + botão Solicitar Site apenas no desktop -->
+      <div class="flex items-center gap-2.5 shrink-0 relative">
         <a
           href="#contato"
           onclick="closeStandaloneDemo()"
-          class="btn-primary rounded-lg px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-white whitespace-nowrap"
+          class="hidden sm:inline-flex btn-primary rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold text-white whitespace-nowrap"
         >
           Solicitar Site
         </a>
+
+        <div class="relative" id="cornerMoreMenuWrap">
+          <button
+            type="button"
+            onclick="toggleCornerMenu(event)"
+            aria-label="Mais opções"
+            title="Mais opções"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/25 hover:text-white transition-all cursor-pointer"
+          >
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="5" r="1.8" />
+              <circle cx="12" cy="12" r="1.8" />
+              <circle cx="12" cy="19" r="1.8" />
+            </svg>
+          </button>
+
+          <div
+            id="cornerMoreDropdown"
+            class="hidden absolute right-0 mt-2 w-44 rounded-xl border border-white/15 bg-abyss/95 p-1.5 shadow-2xl backdrop-blur-xl z-50"
+          >
+            <a
+              href="#projetos"
+              onclick="closeStandaloneDemo(); closeCornerMenu();"
+              class="block rounded-lg px-3 py-2 text-xs font-medium text-slate-200 hover:bg-white/10 md:hidden"
+            >
+              Ver Modelos
+            </a>
+            <a
+              href="#contato"
+              onclick="closeStandaloneDemo(); closeCornerMenu();"
+              class="block rounded-lg px-3 py-2 text-xs font-medium text-slate-200 hover:bg-white/10 sm:hidden"
+            >
+              Solicitar Site
+            </a>
+            <button
+              type="button"
+              onclick="closeCornerMenu(); openAdminAuth();"
+              class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-300 hover:bg-white/10 hover:text-neon cursor-pointer"
+            >
+              <svg class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span>Admin</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -701,8 +735,28 @@ Modalidade: Retirada no balcão
     </div>
   </footer>
 
+  <!-- BARRA INFERIOR MOBILE (SOLICITAR SITE E MODELOS) -->
+  <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden border-t border-white/15 bg-void/95 px-3.5 py-2.5 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-md items-center gap-2.5">
+      <a
+        href="#projetos"
+        onclick="closeStandaloneDemo()"
+        class="btn-secondary flex-1 rounded-xl py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white"
+      >
+        Modelos
+      </a>
+      <a
+        href="#contato"
+        onclick="closeStandaloneDemo()"
+        class="btn-primary flex-1 rounded-xl py-2.5 text-center text-xs font-bold uppercase tracking-wider text-white"
+      >
+        Solicitar Site
+      </a>
+    </div>
+  </div>
+
   <!-- BOTÕES FLUTUANTES WHATSAPP & INSTAGRAM -->
-  <div class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-3">
+  <div class="fixed bottom-20 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-3">
     <a
       id="floatingInstagramBtn"
       href="https://instagram.com"
@@ -964,6 +1018,10 @@ Modalidade: Retirada no balcão
     </div>
   </div>
 
+  <!-- Firebase SDK (Realtime Database + Analytics) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
   <script>
     const DEFAULT_SETTINGS = {
       brandName: 'NEXUS WEB STUDIO',
@@ -1348,12 +1406,21 @@ Modalidade: Retirada no balcão
     }
 
     function pushStateToFirebase() {
+      if (!isFirebaseConfigured() || !window.firebase) return;
+      if (!firebaseDbRef) {
+        initFirebaseSync();
+      }
       if (!firebaseDbRef || isApplyingRemoteFirebase) return;
       try {
         firebaseDbRef.set({
           settings: loadSettings(),
           demos: DEMOS_DATA,
           updatedAt: Date.now()
+        }).then(() => {
+          console.log("Sincronizado com Firebase com sucesso.");
+        }).catch((err) => {
+          console.error("Erro de permissão ou rede ao salvar no Firebase:", err);
+          alert("Atenção: Não foi possível sincronizar com o Firebase. Verifique se o Realtime Database está criado e com regras de leitura/escrita liberadas.");
         });
       } catch (err) {
         console.warn("Erro ao enviar dados para o Firebase:", err);
@@ -1983,9 +2050,31 @@ Modalidade: Retirada no balcão
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          onReady(reader.result);
-        }
+        if (typeof reader.result !== 'string') return;
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 900;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressed = canvas.toDataURL('image/jpeg', 0.8);
+          onReady(compressed);
+        };
+        img.onerror = () => onReady(reader.result);
+        img.src = reader.result;
       };
       reader.readAsDataURL(file);
     }
@@ -2177,6 +2266,25 @@ Modalidade: Retirada no balcão
       document.getElementById('demoEditorFeedback').textContent = 'Minisite restaurado para o padrão original.';
     }
 
+
+    function toggleCornerMenu(event) {
+      if (event) event.stopPropagation();
+      const dd = document.getElementById('cornerMoreDropdown');
+      if (dd) dd.classList.toggle('hidden');
+    }
+
+    function closeCornerMenu() {
+      const dd = document.getElementById('cornerMoreDropdown');
+      if (dd) dd.classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('cornerMoreMenuWrap');
+      if (wrap && !wrap.contains(e.target)) {
+        closeCornerMenu();
+      }
+    });
+
     function openAdminAuth() {
       document.getElementById('adminModal').classList.remove('hidden');
       document.getElementById('adminModal').classList.add('flex');
@@ -2257,9 +2365,5 @@ Modalidade: Retirada no balcão
     syncRouteWithHash();
     initFirebaseSync();
   </script>
-  <!-- Firebase SDK (Realtime Database + Analytics) para atualizar todos os usuários ao vivo -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
 </body>
 </html>
